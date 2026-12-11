@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using static AdventureGame.Room;
 
 namespace AdventureGame;
@@ -5,6 +7,9 @@ namespace AdventureGame;
 public class Player
 {
   public Room CurrentRoom { get; private set; }
+
+  public string? ReturnDirection { get; private set; }
+
   private readonly List<Item> _inventory = new List<Item>();
 
   public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
@@ -13,6 +18,29 @@ public class Player
   {
     CurrentRoom = startingRoom ?? throw new ArgumentNullException(nameof(startingRoom));
   }
+
+  public bool TryMove(string direction, out string message)
+  {
+    if (direction != NORTH && direction != SOUTH && direction != EAST && direction != WEST)
+    {
+      message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
+      return false;
+    }
+
+    Room? destination = CurrentRoom.GetNeighbor(direction);
+
+    if (destination is null)
+    {
+      message = $"There is no exit {direction} from {CurrentRoom.Name}.";
+      return false;
+    }
+
+    ReturnDirection = Room.GetReciprocalDirection(direction);
+    CurrentRoom = destination;
+    message = $"You move {direction} to {CurrentRoom.Name}.";
+    return true;
+  }
+
   public bool TryTake(string itemName, out string message)
   {
     Item? item = CurrentRoom.FindItem(itemName);
@@ -28,10 +56,11 @@ public class Player
     message = $"You take the {item.Name}.";
     return true;
   }
+
   public bool TryDrop(string itemName, out string message)
   {
     int matchIndex = _inventory.FindIndex(item =>
-        string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
+      string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
 
     if (matchIndex < 0)
     {
@@ -43,27 +72,6 @@ public class Player
     CurrentRoom.PlaceItem(item);
     _inventory.RemoveAt(matchIndex);
     message = $"You drop the {item.Name}.";
-    return true;
-  }
-  public bool TryMove(string direction, out string message)
-  {
-    if (direction != NORTH && direction != SOUTH &&
-        direction != EAST && direction != WEST)
-    {
-      message = $"Unknown direction {direction}. Choose {NORTH}, {SOUTH}, {EAST}, or {WEST}.";
-      return false;
-    }
-
-    Room? destination = CurrentRoom.GetNeighbor(direction);
-
-    if (destination is null)
-    {
-      message = $"There is no exit {direction} from {CurrentRoom.Name}.";
-      return false;
-    }
-
-    CurrentRoom = destination;
-    message = $"You move {direction} to {CurrentRoom.Name}.";
     return true;
   }
 }

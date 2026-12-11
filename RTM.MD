@@ -18,3 +18,14 @@
 | AGB-NFR-001 — El juego ofrece una interfaz de texto. | Bucle de comandos de `Program.Main` | Las pruebas manuales confirmaron que la consola acepta `GO`, `LOOK`, `TAKE`, `DROP`, `INVENTORY` y `QUIT`. | VERIFIED |
 | AGB-NFR-002 — El juego muestra mensajes que explican el resultado de las acciones. | `Player.TryTake`, `Player.TryDrop` y mensajes de `Program.Main` | La consola confirmó cuándo se recogió o soltó la moneda y explicó por qué se rechazó el segundo `DROP`. La evidencia cubre los comandos de la Lección 2. | PARTIAL |
 | AGB-NFR-003 — El juego maneja entradas inválidas sin cerrarse inesperadamente. | `Program.NormalizeInput` y validación de comandos en `Program.Main` | `DROP` sin nombre, `INVENTORY NOW`, `GO UP`, `LOOK NOW` y `JUMP` recibieron mensajes de rechazo. La consola siguió aceptando comandos. La evidencia cubre las entradas probadas en esta lección. | PARTIAL |
+
+## Lección 3
+| Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
+| --- | --- | --- | --- |
+| AGB-FR-002 | PARTIAL | `Program.ShowRoom` mostró la descripción, las salidas y los objetos de Gallery durante la prueba manual. | La visibilidad con fuentes de luz activas se cubre en una lección posterior. |
+| AGB-FR-003 | PARTIAL | `Player.TryMove` y `DarknessStateTests`. En la prueba manual, `GO EAST` llevó a Gallery y `GO NORTH` llevó a Archive. | El movimiento funciona en el mapa actual. Las puertas y los pasajes bloqueados se cubren más adelante. |
+| AGB-FR-004 | PARTIAL | `DarknessStateTests` confirmó que un movimiento rechazado conserva la habitación actual y `ReturnDirection`. | La prueba cubre una salida inexistente y una dirección inválida. |
+| AGB-FR-005 | PARTIAL | `Room.IsLit` y `Program.ShowRoom`. Al entrar a Archive, apareció el aviso de oscuridad y quedaron ocultos la descripción, las salidas y los objetos. | La iluminación con la lámpara se cubre en una lección posterior. |
+| AGB-FR-006 | PARTIAL | `Player.ReturnDirection` y `GrueCommandTests`. En las pruebas manuales, `GO SOUTH` permitió regresar a Gallery y `GO UP` activó al Grue. | Quedan pendientes las excepciones relacionadas con la lámpara y la pérdida de luz. |
+| AGB-FR-024 | PARTIAL | `GrueCommandTests` y prueba manual con `GO UP` en Archive. El juego mostró el mensaje de derrota y volvió a PowerShell. | La derrota por el Grue está comprobada. Otras causas de derrota quedan para más adelante. |
+| AGB-NFR-006 | VERIFIED | `Program.DescribeGrueEncounter`. Las pruebas manuales con `GO UP`, `DROP MICROPHONE` e `INVENTORY` en Archive mostraron una narración distinta para cada comando, seguida del mensaje de derrota. | Los tres casos se comprobaron en partidas separadas. |

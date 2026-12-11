@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace AdventureGame;
 
 public class Room
@@ -9,6 +12,9 @@ public class Room
 
   public string Name { get; }
   public string Description { get; set; }
+
+  public bool IsLit { get; }
+
   private readonly List<Item> _items = new List<Item>();
 
   public IReadOnlyList<Item> Items => _items.AsReadOnly();
@@ -18,10 +24,16 @@ public class Room
   public Room? East { get; private set; }
   public Room? West { get; private set; }
 
-  public Room(string name, string description)
+  public Room(string name, string description) : this(name, description, true)
+  {
+
+  }
+
+  public Room(string name, string description, bool isLit)
   {
     Name = name;
     Description = description;
+    IsLit = isLit;
   }
 
   public Room? GetNeighbor(string direction)
@@ -44,14 +56,13 @@ public class Room
       SOUTH => NORTH,
       EAST => WEST,
       WEST => EAST,
-      _ => throw new ArgumentException(
-          $"Use {NORTH}, {SOUTH}, {EAST}, or {WEST}.", nameof(direction))
+      _ => throw new ArgumentException($"Use {NORTH}, {SOUTH}, {EAST}, or {WEST}.", nameof(direction))
     };
   }
 
   public void Connect(string direction, Room room)
   {
-    ArgumentNullException.ThrowIfNull(room);
+    ArgumentNullException.ThrowIfNull(room, nameof(room));
 
     if (ReferenceEquals(this, room))
     {
@@ -60,13 +71,15 @@ public class Room
 
     string reciprocalDirection = GetReciprocalDirection(direction);
 
-    if (GetNeighbor(direction) is not null ||
-        room.GetNeighbor(reciprocalDirection) is not null)
+    Room? thereFromHere = this.GetNeighbor(direction);
+    Room? hereFromThere = room.GetNeighbor(reciprocalDirection);
+
+    if (thereFromHere is not null || hereFromThere is not null)
     {
       throw new InvalidOperationException("One or both rooms have a preexisting connection.");
     }
 
-    SetNeighbor(direction, room);
+    this.SetNeighbor(direction, room);
     room.SetNeighbor(reciprocalDirection, this);
   }
 
@@ -78,11 +91,10 @@ public class Room
       case SOUTH: South = neighbor; break;
       case EAST: East = neighbor; break;
       case WEST: West = neighbor; break;
-      default:
-        throw new ArgumentException(
-          $"Use {NORTH}, {SOUTH}, {EAST}, or {WEST}.", nameof(direction));
+      default: throw new ArgumentException($"Use {NORTH}, {SOUTH}, {EAST}, or {WEST}.", nameof(direction));
     }
   }
+
   public void PlaceItem(Item item)
   {
     ArgumentNullException.ThrowIfNull(item);
@@ -94,6 +106,7 @@ public class Room
 
     _items.Add(item);
   }
+
   public void RemoveItem(Item item)
   {
     ArgumentNullException.ThrowIfNull(item);
@@ -107,9 +120,9 @@ public class Room
 
     _items.RemoveAt(itemIndex);
   }
+
   public Item? FindItem(string itemName)
   {
-    return _items.Find(item => string.Equals(
-        item.Name, itemName, StringComparison.OrdinalIgnoreCase));
+    return _items.Find(item => string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
   }
 }
