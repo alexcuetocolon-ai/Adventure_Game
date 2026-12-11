@@ -26,6 +26,19 @@
 | AGB-FR-003 | PARTIAL | `Player.TryMove` y `DarknessStateTests`. En la prueba manual, `GO EAST` llevó a Gallery y `GO NORTH` llevó a Archive. | El movimiento funciona en el mapa actual. Las puertas y los pasajes bloqueados se cubren más adelante. |
 | AGB-FR-004 | PARTIAL | `DarknessStateTests` confirmó que un movimiento rechazado conserva la habitación actual y `ReturnDirection`. | La prueba cubre una salida inexistente y una dirección inválida. |
 | AGB-FR-005 | PARTIAL | `Room.IsLit` y `Program.ShowRoom`. Al entrar a Archive, apareció el aviso de oscuridad y quedaron ocultos la descripción, las salidas y los objetos. | La iluminación con la lámpara se cubre en una lección posterior. |
-| AGB-FR-006 | PARTIAL | `Player.ReturnDirection` y `GrueCommandTests`. En las pruebas manuales, `GO SOUTH` permitió regresar a Gallery y `GO UP` activó al Grue. | Quedan pendientes las excepciones relacionadas con la lámpara y la pérdida de luz. |
+| AGB-FR-006 | PARTIAL | `Player.ReturnDirection` y `GrueCommandTests`. En las pruebas manuales, `GO SOUTH` permitió regresar a Gallery y `GO UP` activó al Grue. En Archive, el Grue interrumpió TAKE BRASS TOKEN. En el depurador, Brass Token seguía en la sala y player.Inventory.Count era 0 tanto al entrar en la rama del Grue como justo antes de break;. | Quedan pendientes las excepciones relacionadas con la lámpara y la pérdida de luz. |
 | AGB-FR-024 | PARTIAL | `GrueCommandTests` y prueba manual con `GO UP` en Archive. El juego mostró el mensaje de derrota y volvió a PowerShell. | La derrota por el Grue está comprobada. Otras causas de derrota quedan para más adelante. |
-| AGB-NFR-006 | VERIFIED | `Program.DescribeGrueEncounter`. Las pruebas manuales con `GO UP`, `DROP MICROPHONE` e `INVENTORY` en Archive mostraron una narración distinta para cada comando, seguida del mensaje de derrota. | Los tres casos se comprobaron en partidas separadas. |
+| AGB-NFR-006 | VERIFIED | ICommand.DescribeInterruptedAttempt(). Las pruebas manuales con `GO UP`, `DROP MICROPHONE` e `INVENTORY` en Archive mostraron una narración distinta para cada comando, seguida del mensaje de derrota. | Los tres casos se comprobaron en partidas separadas. |
+
+## Lección 4
+
+| Requisito | Estado | Evidencia | Notas |
+| --- | --- | --- | --- |
+| AGB-FR-001–004 | PARTIAL | `CommandDispatchTests` y la prueba manual confirmaron que `GO EAST` lleva a Gallery y `GO NORTH` lleva a Archive. | Las puertas y los pasos bloqueados quedan para más adelante. |
+| AGB-FR-005–006 | PARTIAL | Archive ocultó su contenido y `GO SOUTH` permitió volver a Gallery. En el depurador, `TAKE BRASS TOKEN` activó al Grue. La ficha seguía en Archive y el inventario estaba vacío tanto al entrar en la rama del Grue como justo antes de `break;`. | Quedan pendientes los casos relacionados con la lámpara y la pérdida de luz. |
+| AGB-FR-008–011 y AGB-RULE-001–003 | VERIFIED | `CommandDispatchTests` confirmó que `TAKE` transfiere el objeto original al inventario. En la prueba manual, `INVENTORY` mostró `Old Coin` y `LOOK` confirmó que `DROP OLD COIN` la devolvió a Gallery. | Verificado con los objetos disponibles en esta lección. |
+| AGB-FR-024 | PARTIAL | `GrueCommandTests` y las pruebas manuales confirmaron que el Grue muestra el mensaje de derrota y termina la partida. | Se verificó la derrota por el Grue. |
+| AGB-FR-025 | VERIFIED | En la prueba manual, `QUIT` mostró `You leave the dungeon.` y devolvió el control a PowerShell. | Salida voluntaria verificada. |
+| AGB-NFR-001–003 | PARTIAL | En Archive, `LOOK EXTRA` mostró `LOOK takes no arguments.`. Una prueba automatizada confirmó que `FLY NORTH` se rechaza y permite retirarse con `GO SOUTH`. | Evidencia del conjunto actual de comandos. |
+| AGB-NFR-006 | VERIFIED | `ICommand.DescribeInterruptedAttempt()` proporciona la narración de cada comando. `GrueCommandTests` verificó los casos de `GO`, `INVENTORY` y `TAKE`. También comprobé `LOOK` manualmente. | Los intentos interrumpidos muestran su propia narración antes del mensaje de derrota. |
+| AGB-NFR-005 | VERIFIED | `dotnet build` compiló correctamente y `dotnet test` reportó 19 pruebas aprobadas, 0 fallidas y 0 omitidas. | Incluye las 4 pruebas nuevas de esta lección. |
