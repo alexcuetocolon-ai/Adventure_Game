@@ -108,3 +108,25 @@ Automated verification: `dotnet test` passed all 45 tests, with 0 failures and 0
 | AGB-FR-009–011; AGB-RULE-001–005 | Room item placement, Player inventory, `Item.TryUse` overrides | Manual play confirmed Weapon starts in Storage and Potion in Workshop. Automated tests covered item identity, Potion consumption, Weapon retention, and Goblin removal. | VERIFIED | Evidence covers the items and behaviors introduced in Lesson 09. |
 | AGB-NFR-002–004 | USE feedback and repeatable test scenarios | Automated and manual runs covered successful, rejected, and interrupted uses. | PARTIAL | The full demonstration includes Treasure and Victory in a later lesson. |
 | AGB-NFR-005 | Solution build and xUnit suite | `dotnet build` succeeded and `dotnet test` passed all 67 tests. | PARTIAL | Build verified for this checkpoint. Final repository verification remains pending. |
+
+## Lección 10 — Treasure Chests and Victory
+
+| Requisito | Comportamiento verificado | Evidencia observada | Estado |
+| --- | --- | --- | --- |
+| AGB-FR-021 | El cofre empieza cerrado con el tesoro dentro. | Al llegar a Inner Hall, `LOOK` mostró `Items: Chest Key` y `Container: Treasure Chest (locked)`. `TreasureChestTests` comprobó que el cofre contenía la instancia de Treasure. | VERIFICADO |
+| AGB-FR-022 | La llave compatible permite abrir el cofre y liberar el tesoro una sola vez. | El primer `OPEN TREASURE CHEST` pidió la llave y `TAKE TREASURE` falló. Al recoger `Chest Key`, `OPEN TREASURE CHEST` liberó el tesoro. El siguiente `OPEN` indicó `already open`, `LOOK` mostró un solo Treasure e `INVENTORY` todavía mostró Chest Key. | VERIFICADO |
+| AGB-FR-023 | Recoger el tesoro activa la victoria y termina la partida. | Después de abrir el cofre, el juego siguió aceptando `LOOK` e `INVENTORY`. Al ejecutar `TAKE TREASURE`, mostró `You recovered the Treasure. Victory!` y regresó a PowerShell. | VERIFICADO |
+
+### Evidencia de ejecución
+
+- `dotnet build` — compilación exitosa.
+- `dotnet test` — 75 aprobadas, 0 fallidas y 0 omitidas.
+- Partida manual — el Goblin hirió al jugador y lo detuvo en Workshop. La poción restauró su salud, el arma derrotó al Goblin y el jugador pudo entrar en Inner Hall y completar la ruta de victoria.
+- Grue en Archive — `OPEN TREASURE CHEST` provocó la derrota y devolvió el control a PowerShell.
+- OPEN incompleto en Archive — `OPEN` pidió un nombre de objeto, `GO SOUTH` permitió regresar a Gallery en la oscuridad y `QUIT` cerró la partida normalmente.
+- Reactivación de la lámpara en Archive — `USE LAMP` apagó la lámpara y un segundo `USE LAMP` volvió a encenderla. `GO SOUTH` permitió regresar a Gallery.
+- Movimiento inválido en Entrance — `GO NORTH` indicó que no había salida al norte. El jugador permaneció en Entrance y `QUIT` cerró la partida.
+- Transferencia de inventario — `TAKE OLD COIN` movió la moneda al inventario. Después de `DROP OLD COIN`, `LOOK` volvió a mostrarla entre los objetos de Gallery.
+- Derrota por Goblin — El primer `GO EAST` desde Workshop hirió al jugador y lo dejó en la sala. El segundo provocó la derrota y devolvió el control a PowerShell.
+- Salida con el cofre abierto — `LOOK` mostró Treasure en Inner Hall. `QUIT` cerró la partida sin activar la victoria.
+- Salida directa — `QUIT` desde Entrance mostró `You leave the dungeon.` y devolvió el control a PowerShell.
