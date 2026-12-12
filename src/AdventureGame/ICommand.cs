@@ -7,6 +7,7 @@ public interface ICommand
   public const string TAKE = "TAKE";
   public const string USE = "USE";
   public const string OPEN = "OPEN";
+  public const string INTERACT = "INTERACT";
   public const string DROP = "DROP";
   public const string INVENTORY = "INVENTORY";
 

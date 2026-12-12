@@ -65,3 +65,17 @@
 | AGB-FR-014–016 — Cerradura, llave y apertura | `Door.TryOpen` y `OpenCommand` | `OPEN IRON DOOR` abrió la puerta con la llave compatible. `INVENTORY` confirmó que `Iron Key` seguía en el inventario. Al regresar a Gallery, repetir `OPEN IRON DOOR` indicó que ya estaba abierta. El cofre queda pendiente. | PARTIAL |
 | AGB-RULE-003 — Persistencia del estado | Una instancia de `Door` compartida entre Gallery y Storage | La primera partida mostró `WEST door: Iron Door (open)` en Storage y `EAST door: Iron Door (open)` al volver a Gallery. | VERIFIED |
 | AGB-FR-005–007 — Visibilidad, lámpara y Grue | `ShowRoom`, `HasLight` y validación de comandos en `Program.Main` | Con luz se vieron los objetos de Archive. Sin luz, el contenido quedó oculto, `OPEN` sin nombre mostró la ayuda y `GO SOUTH` permitió la retirada. La precedencia del Grue pasó en las pruebas automatizadas. En la tercera partida, OPEN IRON DOOR en Archive sin luz desencadenó la derrota por el Grue antes de mostrar una respuesta sobre la puerta. | VERIFIED |
+
+## Lesson 07 — Levers and World-State
+
+Automated verification: `dotnet test` passed all 45 tests, with 0 failures and 0 skipped.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-017 | `Lever`, `Room.PlaceLever`, `InteractCommand` | Automated tests passed. In manual play, `INTERACT LEVER` opened the passage, and repeating it reported that the passage was already open. | VERIFIED | Covers the Lever interaction introduced in Lesson 07. |
+| AGB-FR-001–004 | Workshop, `Room.Connect`, existing `GO` | Automated tests verified the initially missing exit. Manual play confirmed `GO NORTH` from Storage and `GO SOUTH` from Workshop. | VERIFIED | The Iron Door remained open after activation. |
+| AGB-FR-002; AGB-FR-005 | `ShowRoom(Player)` | Automated checks passed for room visibility and Lever status. In Storage, `LOOK` showed `Mechanism: Lever (activated)`. | VERIFIED | The mechanism is displayed when the room is visible. |
+| AGB-FR-006; AGB-NFR-006 | Central Grue check and `InteractCommand` narration | The automated Archive test passed for malformed input and both well-formed targets. | VERIFIED | Manual Archive scenarios passed. |
+| AGB-RULE-001; AGB-RULE-003 | `Room.Levers`, `FindLever`, derived `IsActivated` | Automated tests verified local placement and reciprocal room references. Manual play confirmed the passage stayed open after leaving and returning to Storage. | VERIFIED | The Lever stayed outside the inventory. |
+| AGB-RULE-004; AGB-NFR-002–003 | `INTERACT` syntax validation and unsupported-target feedback | Automated tests passed. In Entrance, `INTERACT` requested an object name, and the game rejected `INTERACT LEVER` and `INTERACT MICROPHONE`. | PARTIAL | Evidence covers the `INTERACT` cases introduced in this lesson. |
+| AGB-NFR-005 | Solution, xUnit project, and console game | `dotnet test` built the solution and passed all 45 tests. `dotnet run --project src/AdventureGame` launched the game. | PARTIAL | Final repository delivery is a course-end requirement. |
