@@ -54,3 +54,14 @@
 | AGB-FR-012–013, AGB-RULE-004–005 | PARTIAL | `USE LAMP` falló antes de recoger la lámpara. En Gallery, `USE OLD COIN` mostró `You cannot use the Old Coin.` | Se verificó el uso de la lámpara. Los efectos de otros tipos de objetos quedan pendientes. |
 | AGB-NFR-002–003, AGB-NFR-006 | PARTIAL | El inicio, la entrada vacía y `JUMP` mostraron la ayuda con `USE <item name>`. También se comprobó el aviso de sintaxis y la narración del Grue al interrumpir `USE`. | Evidencia de los comandos y resultados cubiertos en esta lección. |
 | AGB-NFR-005 | PARTIAL | `dotnet build` compiló correctamente. `dotnet test` reportó 28 pruebas aprobadas, 0 fallidas y 0 omitidas. `dotnet run` permitió completar las pruebas manuales. | La entrega final del repositorio se verifica al terminar el proyecto. |
+
+## Lección 6 — Puertas, llaves y cerraduras
+
+**Pruebas automatizadas:** `dotnet test` completó 37 pruebas con 0 fallidas.
+
+| Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- |
+| AGB-FR-001–004 — Conexiones y movimiento | `Room.AttachDoor`, `Player.TryMove` y conexión Gallery–Storage | Las pruebas automatizadas aprobaron el bloqueo del paso con la puerta cerrada. En la primera partida, `GO EAST` llegó a Storage y `GO WEST` regresó a Gallery una vez abierta la puerta. | VERIFIED |
+| AGB-FR-014–016 — Cerradura, llave y apertura | `Door.TryOpen` y `OpenCommand` | `OPEN IRON DOOR` abrió la puerta con la llave compatible. `INVENTORY` confirmó que `Iron Key` seguía en el inventario. Al regresar a Gallery, repetir `OPEN IRON DOOR` indicó que ya estaba abierta. El cofre queda pendiente. | PARTIAL |
+| AGB-RULE-003 — Persistencia del estado | Una instancia de `Door` compartida entre Gallery y Storage | La primera partida mostró `WEST door: Iron Door (open)` en Storage y `EAST door: Iron Door (open)` al volver a Gallery. | VERIFIED |
+| AGB-FR-005–007 — Visibilidad, lámpara y Grue | `ShowRoom`, `HasLight` y validación de comandos en `Program.Main` | Con luz se vieron los objetos de Archive. Sin luz, el contenido quedó oculto, `OPEN` sin nombre mostró la ayuda y `GO SOUTH` permitió la retirada. La precedencia del Grue pasó en las pruebas automatizadas. | VERIFIED |En la tercera partida, OPEN IRON DOOR en Archive sin luz desencadenó la derrota por el Grue antes de mostrar una respuesta sobre la puerta.

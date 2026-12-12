@@ -34,6 +34,14 @@ public class Player
       message = $"There is no exit {direction} from {CurrentRoom.Name}.";
       return false;
     }
+    Door? door = CurrentRoom.GetDoor(direction);
+
+    if (door is not null && !door.IsOpen)
+    {
+      message = $"The {door.Name} is closed. You cannot pass.";
+      return false;
+    }
+
 
     ReturnDirection = Room.GetReciprocalDirection(direction);
     CurrentRoom = destination;
