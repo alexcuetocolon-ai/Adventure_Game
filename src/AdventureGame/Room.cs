@@ -263,4 +263,8 @@ public class Room
     _doors.Add(direction, door);
     neighbor._doors.Add(opposite, door);
   }
+  public bool RemoveGoblin(Goblin goblin)
+  {
+    return _goblins.Remove(goblin);
+  }
 }

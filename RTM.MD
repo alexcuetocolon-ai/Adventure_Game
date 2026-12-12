@@ -94,3 +94,17 @@ Automated verification: `dotnet test` passed all 45 tests, with 0 failures and 0
 | AGB-FR-005–006, AGB-NFR-006 | `ShowRoom(Player)` muestra las criaturas cuando hay luz. El Grue se evalúa antes de ejecutar el comando. | Una prueba automatizada confirmó que el Goblin se oculta en oscuridad. En Archive, el Grue interrumpió un intento inseguro y `GO SOUTH` permitió la retirada segura en otra partida. | VERIFICADO PARA LA LECCIÓN 08 |
 | AGB-RULE-003, AGB-NFR-002–003 | `Player.Health` conserva la condición y el encuentro reporta la herida o la derrota. | La prueba de retirada confirmó que el jugador sigue Wounded. En la partida manual, `LOOK` y `QUIT` funcionaron después de retirarse a Storage. | PARCIAL. Se verificó el comportamiento de esta lección. |
 | AGB-NFR-005 | La solución incluye el juego y sus pruebas automatizadas. | Se ejecutaron `dotnet build`, `dotnet test` y `dotnet run --project src/AdventureGame`. | PARCIAL. La entrega final del repositorio queda pendiente. |
+
+## Lesson 09 — Potions and Weapons
+
+`dotnet build` succeeded. `dotnet test` passed all 67 tests, with 0 failures and 0 skipped.
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AGB-FR-012 | `UseCommand`, `Player.FindItem`, `Item.TryUse` | Automated tests verified `USE <object> [ON <target>]`. In Gallery, `USE OLD COIN` reported that the coin could not be used and `USE MICROPHONE` reported that the item was not carried. | VERIFIED | USE selects a carried item. |
+| AGB-FR-013 | `Lamp.TryUse`, `Potion.TryUse`, `Player.TryRecoverWithPotion`, `Weapon.TryUse` | In Archive, the Lamp switched off and restored light when switched back on. In Workshop, Potion healed a Wounded player and disappeared from inventory. In a separate run, a Healthy player kept the Potion. Weapon defeated the Goblin and stayed in inventory. | VERIFIED | Potion is consumed only when it heals the player. |
+| AGB-FR-020 | `Weapon.TryUse`, `Room.RemoveGoblin`, `Room.FindGuard` | After defeating the Goblin, `GO EAST` entered Inner Hall. In a separate run, a repeat attack reported no matching Goblin and `LOOK` showed Workshop without it. | VERIFIED | The existing east exit became passable. |
+| AGB-FR-006; AGB-FR-007 | Grue check in `Program.Main`, `Lamp.TryUse` | In unlit Archive, `USE POTION` triggered the Grue before any inventory message. In a separate run, `USE LAMP` safely restored light and `LOOK` displayed Archive. | VERIFIED | Covers the darkness rule and the Lamp exception. |
+| AGB-FR-009–011; AGB-RULE-001–005 | Room item placement, Player inventory, `Item.TryUse` overrides | Manual play confirmed Weapon starts in Storage and Potion in Workshop. Automated tests covered item identity, Potion consumption, Weapon retention, and Goblin removal. | VERIFIED | Evidence covers the items and behaviors introduced in Lesson 09. |
+| AGB-NFR-002–004 | USE feedback and repeatable test scenarios | Automated and manual runs covered successful, rejected, and interrupted uses. | PARTIAL | The full demonstration includes Treasure and Victory in a later lesson. |
+| AGB-NFR-005 | Solution build and xUnit suite | `dotnet build` succeeded and `dotnet test` passed all 67 tests. | PARTIAL | Build verified for this checkpoint. Final repository verification remains pending. |
