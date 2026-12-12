@@ -79,3 +79,18 @@ Automated verification: `dotnet test` passed all 45 tests, with 0 failures and 0
 | AGB-RULE-001; AGB-RULE-003 | `Room.Levers`, `FindLever`, derived `IsActivated` | Automated tests verified local placement and reciprocal room references. Manual play confirmed the passage stayed open after leaving and returning to Storage. | VERIFIED | The Lever stayed outside the inventory. |
 | AGB-RULE-004; AGB-NFR-002–003 | `INTERACT` syntax validation and unsupported-target feedback | Automated tests passed. In Entrance, `INTERACT` requested an object name, and the game rejected `INTERACT LEVER` and `INTERACT MICROPHONE`. | PARTIAL | Evidence covers the `INTERACT` cases introduced in this lesson. |
 | AGB-NFR-005 | Solution, xUnit project, and console game | `dotnet test` built the solution and passed all 45 tests. `dotnet run --project src/AdventureGame` launched the game. | PARTIAL | Final repository delivery is a course-end requirement. |
+
+## Lección 08 — Goblins
+
+**Verificación:** `dotnet build` completó correctamente. `dotnet test` reportó 56 pruebas aprobadas, 0 fallidas y 0 omitidas. Se completaron cinco escenarios manuales.
+
+| Requisito | Implementación | Evidencia de verificación | Estado |
+| --- | --- | --- | --- |
+| AGB-FR-018 | `Room.Goblins` y `PlaceGoblin` registran al Goblin en Workshop. | Las pruebas verificaron el registro y el rechazo de colocaciones inválidas. En Workshop se mostró `Creature: Goblin`. | PARCIAL. Esta lección incorpora Goblins. |
+| AGB-FR-019 | `Goblin.GuardedDirection` y `Room.FindGuard` limitan el encuentro a la salida EAST de Workshop. | Las pruebas verificaron que un Goblin sin registrar no ataca. En la partida manual, `LOOK`, `INVENTORY` y `GO SOUTH` funcionaron sin provocar un ataque. | PARCIAL. Quitar al guardia queda para la lección del arma. |
+| AGB-FR-020 | `Player.ReceiveGoblinAttack` cambia la salud de Healthy a Wounded y luego a Defeated. | El primer `GO EAST` hirió al jugador y el segundo lo derrotó. Las pruebas comprobaron que `CurrentRoom` y `ReturnDirection` se conservaron en ambos intentos. | PARCIAL. El paso tras derrotar al Goblin se verificará en la lección del arma. |
+| AGB-FR-003–004 | `Player.TryMove` comprueba la salida, la puerta y el guardia antes de actualizar el movimiento. | Los dos intentos hacia EAST dejaron al jugador en Workshop. En otra partida, `GO SOUTH` permitió retirarse a Storage después de la primera herida. | VERIFICADO PARA LA LECCIÓN 08 |
+| AGB-FR-024 | `Program` termina la partida al detectar `Player.IsDefeated`. | Tanto el segundo ataque del Goblin como el ataque del Grue devolvieron el control a PowerShell. | VERIFICADO PARA LA LECCIÓN 08 |
+| AGB-FR-005–006, AGB-NFR-006 | `ShowRoom(Player)` muestra las criaturas cuando hay luz. El Grue se evalúa antes de ejecutar el comando. | Una prueba automatizada confirmó que el Goblin se oculta en oscuridad. En Archive, el Grue interrumpió un intento inseguro y `GO SOUTH` permitió la retirada segura en otra partida. | VERIFICADO PARA LA LECCIÓN 08 |
+| AGB-RULE-003, AGB-NFR-002–003 | `Player.Health` conserva la condición y el encuentro reporta la herida o la derrota. | La prueba de retirada confirmó que el jugador sigue Wounded. En la partida manual, `LOOK` y `QUIT` funcionaron después de retirarse a Storage. | PARCIAL. Se verificó el comportamiento de esta lección. |
+| AGB-NFR-005 | La solución incluye el juego y sus pruebas automatizadas. | Se ejecutaron `dotnet build`, `dotnet test` y `dotnet run --project src/AdventureGame`. | PARCIAL. La entrega final del repositorio queda pendiente. |
