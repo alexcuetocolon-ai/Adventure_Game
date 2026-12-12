@@ -42,3 +42,15 @@
 | AGB-NFR-001–003 | PARTIAL | En Archive, `LOOK EXTRA` mostró `LOOK takes no arguments.`. Una prueba automatizada confirmó que `FLY NORTH` se rechaza y permite retirarse con `GO SOUTH`. | Evidencia del conjunto actual de comandos. |
 | AGB-NFR-006 | VERIFIED | `ICommand.DescribeInterruptedAttempt()` proporciona la narración de cada comando. `GrueCommandTests` verificó los casos de `GO`, `INVENTORY` y `TAKE`. También comprobé `LOOK` manualmente. | Los intentos interrumpidos muestran su propia narración antes del mensaje de derrota. |
 | AGB-NFR-005 | VERIFIED | `dotnet build` compiló correctamente y `dotnet test` reportó 19 pruebas aprobadas, 0 fallidas y 0 omitidas. | Incluye las 4 pruebas nuevas de esta lección. |
+
+## Lección 5
+
+| Requisito | Estado | Evidencia | Notas |
+| --- | --- | --- | --- |
+| AGB-FR-002, AGB-FR-005 | VERIFIED | En Archive sin luz apareció el aviso de oscuridad. Con la lámpara encendida, `GO NORTH` y `LOOK` mostraron la descripción y el Brass Token. | `HasLight` y `ShowRoom(Player)` consideran la luz de la lámpara en el inventario y en el suelo. |
+| AGB-FR-006 | VERIFIED | En Archive oscuro, `USE OLD COIN` y `USE MICROPHONE` provocaron la derrota. `USE` sin nombre mostró el aviso de sintaxis. También se comprobó la reactivación de la lámpara y la retirada con `GO SOUTH` después de apagarla. | `GrueCommandTests` cubre la prioridad del Grue y las excepciones de retirada y reactivación. |
+| AGB-FR-007 | VERIFIED | `USE LAMP` encendió y apagó la lámpara. Tras soltarla encendida en Archive, `LOOK` mostró `Brass Token, Lamp` y `TAKE LAMP` permitió recuperarla. | `LampTests` comprueba el estado inicial y la iluminación cuando se suelta la lámpara. |
+| AGB-FR-008–011, AGB-RULE-001–003 | VERIFIED | `LampTests` verificó que `TAKE` y `DROP` conservan la misma instancia y su estado. La prueba manual con Copper Ring confirmó su traslado entre Gallery y el inventario. | Verificado con los objetos de esta lección. |
+| AGB-FR-012–013, AGB-RULE-004–005 | PARTIAL | `USE LAMP` falló antes de recoger la lámpara. En Gallery, `USE OLD COIN` mostró `You cannot use the Old Coin.` | Se verificó el uso de la lámpara. Los efectos de otros tipos de objetos quedan pendientes. |
+| AGB-NFR-002–003, AGB-NFR-006 | PARTIAL | El inicio, la entrada vacía y `JUMP` mostraron la ayuda con `USE <item name>`. También se comprobó el aviso de sintaxis y la narración del Grue al interrumpir `USE`. | Evidencia de los comandos y resultados cubiertos en esta lección. |
+| AGB-NFR-005 | PARTIAL | `dotnet build` compiló correctamente. `dotnet test` reportó 28 pruebas aprobadas, 0 fallidas y 0 omitidas. `dotnet run` permitió completar las pruebas manuales. | La entrega final del repositorio se verifica al terminar el proyecto. |
